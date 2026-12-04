@@ -17,3 +17,5 @@ jobs:
         with:
           node-version: 22
       - run: node check.mjs origin/${{ github.base_ref }}
+        env:
+          OWNER_PR: ${{ github.event.pull_request.author_association == 'OWNER' }}

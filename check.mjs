@@ -13,7 +13,8 @@ const changed = git('diff', '--name-only', '--diff-filter=AMR', `${base}...HEAD`
 const out = [];
 let bad = 0;
 // a map submission touches maps only: Review in Overspray merges all of it (deleted and renamed files counted too)
-for (const f of git('diff', '--name-only', '--no-renames', `${base}...HEAD`).split('\n').filter(Boolean)) {
+// the repo owner's own changes (the check, the README) are let through
+if (process.env.OWNER_PR !== 'true') for (const f of git('diff', '--name-only', '--no-renames', `${base}...HEAD`).split('\n').filter(Boolean)) {
   if (!/^(cars|zones)\//.test(f)) { out.push(`❌ ${f}: only files in cars/ and zones/ can be changed here`); bad++; }
 }
 for (const f of changed) {
