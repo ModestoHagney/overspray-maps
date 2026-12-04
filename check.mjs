@@ -12,6 +12,11 @@ const git = (...a) => execFileSync('git', a, { encoding: 'utf8', maxBuffer: 64 <
 const changed = git('diff', '--name-only', '--diff-filter=AMR', `${base}...HEAD`).split('\n').filter(Boolean);
 const out = [];
 let bad = 0;
+// a map submission touches maps only: Review in Overspray merges all of it (deleted and renamed files counted too)
+// the repo owner's own changes (the check, the README) are let through
+if (process.env.OWNER_PR !== 'true') for (const f of git('diff', '--name-only', '--no-renames', `${base}...HEAD`).split('\n').filter(Boolean)) {
+  if (!/^(cars|zones)\//.test(f)) { out.push(`❌ ${f}: only files in cars/ and zones/ can be changed here`); bad++; }
+}
 for (const f of changed) {
   // a browser saving a second copy names it "car (1).json": Review in Overspray saves it over the car's own file
   const car = f.replace(/\s*\(\d+\)(?=\.json$)/, '');
