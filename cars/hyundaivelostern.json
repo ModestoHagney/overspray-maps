@@ -1207,8 +1207,8 @@
       ]
     },
     {
-      "id": "piece_4",
-      "name": "panel_4",
+      "id": "roof",
+      "name": "roof",
       "x": 1095,
       "y": 925,
       "w": 817,
@@ -4349,7 +4349,7 @@
         "dir": -1
       },
       "b": {
-        "region": "piece_4",
+        "region": "roof",
         "from": {
           "x": 1757.1,
           "y": 986
@@ -4375,7 +4375,7 @@
         "dir": 1
       },
       "b": {
-        "region": "piece_4",
+        "region": "roof",
         "from": {
           "x": 1757,
           "y": 1428
@@ -4389,7 +4389,7 @@
     },
     {
       "a": {
-        "region": "piece_4",
+        "region": "roof",
         "from": {
           "x": 1756,
           "y": 1417
@@ -4413,7 +4413,7 @@
     },
     {
       "a": {
-        "region": "piece_4",
+        "region": "roof",
         "from": {
           "x": 1756.1,
           "y": 997
@@ -4770,7 +4770,7 @@
     },
     {
       "a": {
-        "region": "piece_4",
+        "region": "roof",
         "from": {
           "x": 1125,
           "y": 989
